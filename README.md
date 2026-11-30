@@ -12,6 +12,7 @@ Repositorio en crecimiento con las prácticas, laboratorios y evidencias de apre
 |---|---|---|---|---|---|
 | 1 | [`semana02/`](./semana02/) | Ciclo de vida de un usuario IAM y principio de menor privilegio | IAM, EC2 | [Ver evidencia](./semana02/evidencia.md) | Completada |
 | 2 | [`practica-s3/`](./practica-s3/) | Gestión de buckets S3, enlaces temporales (*presigned URLs*) y política de solo lectura | S3, IAM | [Ver evidencia](./practica-s3/evidencia.md) | Completada |
+| 3 | [`EC2/`](./EC2/) | Tu primer servidor en EC2: servidor web Apache, security group y rol IAM sin llaves | EC2, IAM, S3 | [Ver evidencia](./EC2/evidencia.md) | Completada |
 
 <!-- Agrega nuevas prácticas como filas adicionales en esta tabla conforme avancen las semanas -->
 
@@ -33,6 +34,13 @@ Repositorio en crecimiento con las prácticas, laboratorios y evidencias de apre
 - Validación de una acción permitida y dos denegadas (`s3:ListAllMyBuckets` y `s3:DeleteObject`), error `BucketNotEmpty` y limpieza total de recursos.
 - **Documento:** [`practica-s3/evidencia.md`](./practica-s3/evidencia.md)
 
+### 3. Tu primer servidor en EC2 ([`EC2/`](./EC2/))
+- Creación de par de llaves y security group con puerto 80 abierto a internet (`0.0.0.0/0`) y puerto 22 restringido únicamente a la IP local (`/32`).
+- Lanzamiento de una instancia `t3.micro` con Amazon Linux 2023 y script de *user data* (`inicio.sh`) para instalar Apache (`httpd`) y publicar una página web propia.
+- Conexión por SSH y validación del rol IAM `ec2-lector-s3` sin `aws configure`: lectura permitida de `reporte.txt` en S3 y acciones denegadas (`AccessDenied`) al listar el bucket y usuarios de IAM.
+- Comprobación del cambio de IP pública al apagar y encender la instancia, seguida de la terminación y limpieza completa de los recursos.
+- **Documento:** [`EC2/evidencia.md`](./EC2/evidencia.md)
+
 ---
 
 ## Estructura del repositorio
@@ -48,6 +56,9 @@ aws-ejercicios/
 ├── practica-s3/
 │   ├── capturas/
 │   ├── solo-lectura.json
+│   └── evidencia.md
+├── EC2/
+│   ├── capturas/
 │   └── evidencia.md
 └── <proxima-practica>/
     ├── capturas/
